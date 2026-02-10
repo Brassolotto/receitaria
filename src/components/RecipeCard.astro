@@ -1,0 +1,85 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  recipe: CollectionEntry<'receitas'>;
+}
+
+const { recipe } = Astro.props;
+const { data, slug } = recipe;
+---
+
+<a href={`/receitas/${slug}`} class="recipe-card" data-tags={data.tags?.join(',') || ''}>
+  <div class="image-container">
+    <img src={data.image || "/placeholder.jpg"} alt={data.title} />
+  </div>
+  <div class="content">
+    <span class="category">{data.category}</span>
+    <h3>{data.title}</h3>
+    <div class="meta">
+      <span>⏱️ {data.prepTime}</span>
+      <span>🍽️ {data.servings}</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .recipe-card {
+    display: block;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+  }
+
+  .recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  }
+
+  .image-container {
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .content {
+    padding: 1.5rem;
+  }
+
+  .category {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-body);
+  }
+
+  .meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+</style>

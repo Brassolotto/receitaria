@@ -1,0 +1,147 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Sobre - Receitaria">
+  <div class="container">
+    <section class="about-section">
+      <div class="header-text">
+        <h2>Sobre a Receitaria</h2>
+        <p class="subtitle">Sua fonte diária de inspiração culinária.</p>
+      </div>
+
+      <div class="content">
+        <p>
+          A <strong>Receitaria</strong> nasceu com um propósito simples: tornar a culinária acessível, divertida e deliciosa para todos. Acreditamos que cozinhar é um ato de amor e criatividade, capaz de reunir pessoas e criar memórias inesquecíveis.
+        </p>
+        
+        <p>
+          Nossa missão é curar as melhores receitas, desde os clássicos da cozinha brasileira até pratos contemporâneos, garantindo que cada preparo seja uma experiência de sucesso. Todas as nossas receitas são testadas e explicadas passo a passo, pensadas tanto para quem está começando agora quanto para chefs experientes.
+        </p>
+
+        <h3>Nossos Valores</h3>
+        <ul class="values-list">
+          <li><strong>Simplicidade:</strong> Receitas claras e diretas.</li>
+          <li><strong>Qualidade:</strong> Ingredientes e técnicas que funcionam.</li>
+          <li><strong>Comunidade:</strong> Cozinhar é melhor quando compartilhado.</li>
+        </ul>
+
+        <div class="cta">
+          <p>Pronto para colocar a mão na massa?</p>
+          <a href="/" class="btn-primary">Explorar Receitas</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .about-section {
+    background: white;
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .header-text {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: var(--color-body);
+    font-style: italic;
+  }
+
+  .content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-body);
+  }
+
+  .content p {
+    margin-bottom: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    color: var(--color-heading);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .values-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2.5rem;
+  }
+
+  .values-list li {
+    margin-bottom: 0.8rem;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+
+  .values-list li::before {
+    content: "•";
+    color: var(--color-primary);
+    font-weight: bold;
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -5px;
+  }
+
+  .cta {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .cta p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    color: var(--color-heading);
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.2s;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 600px) {
+    .about-section {
+      padding: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,120 @@
+/* src/styles/global.css */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  /* Cores Primárias */
+  --color-primary: #F05118;
+  --color-primary-hover: #D34415;
+  --color-secondary: #FFD200;
+
+  /* Cores Neutras & Texto */
+  --color-heading: #4D4D4D;
+  --color-body: #666666;
+  --color-bg-main: #FFFFFF;
+  --color-bg-secondary: #F8F8F8;
+  --color-border: #E0E0E0;
+
+  /* Feedback */
+  --color-success: #25D366;
+  --color-error: #DC3545;
+  --color-warning: #FFC107;
+
+  /* Tipografia */
+  --font-heading: 'Fredoka', cursive, sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Espaçamento */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* Container */
+  --container-width: 1200px;
+}
+
+/* Reset Básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+  margin-bottom: var(--spacing-md);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s;
+}
+
+/* Utilitários */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  box-shadow: 0 4px 6px -1px rgba(240, 81, 24, 0.2);
+}
+
+.btn:hover {
+  background-color: var(--color-primary-hover);
+  transform: scale(1.02);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: #FFF0EB;
+}
+
+/* Grid System */
+.grid {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 768px) {
+  .grid-cols-2, .grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+}

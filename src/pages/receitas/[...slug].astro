@@ -1,0 +1,239 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const recipes = await getCollection('receitas');
+  return recipes.map(recipe => ({
+    params: { slug: recipe.slug },
+    props: { recipe },
+  }));
+}
+
+const { recipe } = Astro.props;
+const { Content } = await recipe.render();
+const { data } = recipe;
+---
+
+<Layout title={`Receitaria - ${data.title}`}>
+  <article class="recipe-detail">
+    <header class="recipe-header">
+      <div class="image-wrapper">
+        <img src={data.image || "/placeholder.jpg"} alt={data.title} />
+      </div>
+      <div class="header-content">
+        <span class="category">{data.category}</span>
+        <h1>{data.title}</h1>
+        <p class="description">{data.description}</p>
+        
+        <div class="meta-info">
+          <div class="meta-item">
+            <span class="label">Tempo de Preparo</span>
+            <span class="value">⏱️ {data.prepTime}</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">Rendimento</span>
+            <span class="value">🍽️ {data.servings}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="recipe-content">
+      {data.ingredients && (
+        <section class="ingredients">
+          <h2>Ingredientes</h2>
+          <ul>
+            {data.ingredients.map(ingredient => (
+              <li>{ingredient}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="instructions">
+        <h2>Modo de Preparo</h2>
+        <div class="markdown-content">
+          <Content />
+        </div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <a href="/" class="btn-back">← Voltar para Receitas</a>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .recipe-detail {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+
+  .image-wrapper {
+    height: 400px;
+    overflow: hidden;
+  }
+
+  .image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .header-content {
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .category {
+    color: var(--color-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin: 0.5rem 0 1rem;
+    color: var(--color-heading);
+  }
+
+  .description {
+    font-size: 1.1rem;
+    color: var(--color-body);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .meta-info {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .label {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .value {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--color-heading);
+  }
+
+  .recipe-content {
+    padding: 3rem 2rem;
+  }
+
+  .ingredients {
+    background: var(--color-bg-secondary);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 3rem;
+  }
+
+  .ingredients h2 {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+  .ingredients ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .ingredients li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 1.1rem;
+  }
+
+  .ingredients li:last-child {
+    border-bottom: none;
+  }
+
+  .ingredients li:before {
+    content: "•";
+    color: var(--color-primary);
+    font-weight: bold;
+    display: inline-block; 
+    width: 1em;
+    margin-left: -1em;
+  }
+
+  .instructions h2 {
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .markdown-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  /* Estilos para o conteúdo Markdown */
+  .markdown-content :global(h1), 
+  .markdown-content :global(h2), 
+  .markdown-content :global(h3) {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+  }
+
+  .markdown-content :global(ol) {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .markdown-content :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .actions {
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .btn-back {
+    display: inline-block;
+    color: var(--color-primary);
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--color-border);
+    border-radius: 50px;
+    transition: all 0.2s;
+  }
+
+  .btn-back:hover {
+    border-color: var(--color-primary);
+    background: #FFF0EB;
+  }
+
+  @media (max-width: 768px) {
+    .meta-info {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  }
+</style>
