@@ -1,43 +1,94 @@
-# Astro Starter Kit: Minimal
+# 🍳 Receitaria
 
-```sh
-npm create astro@latest -- --template minimal
+Bem-vindo ao **Receitaria**, um aplicativo moderno e rápido para coleção de receitas, construído com [Astro](https://astro.build).
+
+Este projeto foi desenvolvido com foco em performance, design premium e facilidade de manutenção, utilizando arquivos Markdown para gerenciar o conteúdo das receitas.
+
+## ✨ Funcionalidades
+
+- **Receitas em Markdown**: Adicione e edite receitas facilmente usando arquivos `.md`.
+- **Performance Incrível**: Graças à arquitetura "Islands" do Astro, o site é extremamente leve e rápido.
+- **Design Premium**: Interface visualmente rica, com sistema de cores harmonioso e tipografia moderna.
+- **Busca e Filtros**: (Em desenvolvimento) Encontre suas receitas favoritas rapidamente.
+- **Responsivo**: Funciona perfeitamente em dispositivos móveis e desktops.
+
+## 🚀 Como Rodar o Projeto
+
+Siga os passos abaixo para rodar o projeto localmente:
+
+### Pré-requisitos
+
+Certifique-se de ter o [Node.js](https://nodejs.org/) instalado em sua máquina.
+
+### Instalação
+
+1. Clone o repositório:
+```bash
+git clone https://github.com/Brassolotto/receitaria.git
+cd receitaria
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+2. Instale as dependências:
+```bash
+npm install
+```
 
-## 🚀 Project Structure
+### Rodando o Servidor de Desenvolvimento
 
-Inside of your Astro project, you'll see the following folders and files:
+Inicie o servidor local:
+
+```bash
+npm run dev
+```
+
+O projeto estará disponível em `http://localhost:4321`.
+
+## 📂 Estrutura do Projeto
+
+A estrutura principal do projeto é organizada da seguinte forma:
 
 ```text
 /
-├── public/
+├── public/             # Arquivos estáticos (imagens, fontes, etc.)
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/     # Componentes reutilizáveis (Header, Card, etc.)
+│   ├── content/
+│   │   └── receitas/   # Arquivos Markdown das receitas
+│   ├── layouts/        # Layouts das páginas
+│   └── pages/          # Páginas da aplicação (Astro routing)
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🛠️ Tecnologias Utilizadas
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- **[Astro](https://astro.build)**: Framework web focado em conteúdo.
+- **CSS Moderno**: Estilização com variáveis CSS e design system customizado.
+- **Markdown**: Para gerenciamento de conteúdo das receitas.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 📝 Como Adicionar uma Nova Receita
 
-## 🧞 Commands
+Basta criar um novo arquivo `.md` na pasta `src/content/receitas/` seguindo o padrão de frontmatter estabelecido:
 
-All commands are run from the root of the project, from a terminal:
+```markdown
+---
+title: "Nome da Receita"
+description: "Uma breve descrição deliciosa."
+date: 2024-02-10
+image: "/images/nova-receita.jpg"
+tags: ["sobremesa", "fácil"]
+author: "Seu Nome"
+prepTime: "30 min"
+cookTime: "40 min"
+servings: 4
+---
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Ingredientes
+- ...
 
-## 👀 Want to learn more?
+## Modo de Preparo
+1. ...
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+---
+
+Desenvolvido com 💙 por Ricardo Brassolotto.
